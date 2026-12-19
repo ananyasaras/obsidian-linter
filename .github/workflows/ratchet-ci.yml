@@ -27,7 +27,16 @@ jobs:
       - name: Tests with coverage
         run: npm test -- --coverage --coverageReporters=lcov --coverageReporters=text
       - name: Ratchet check (strict-only errors must not rise)
-        run: node .github/ratchet-check.mjs
+        run: |
+          count() { npx --no-install tsc --noEmit --pretty false "$@" | grep 'error TS' | grep -vc '^\.github/' || true; }
+          strict=$(count --strict)
+          base=$(count)
+          only=$((strict - base))
+          if [ "$only" -lt 0 ]; then only=0; fi
+          if [ "${RATCHET_COUNT_ONLY:-}" = 1 ]; then echo "$only"; exit 0; fi
+          baseline=$(sed -E 's/.*"total": *([0-9]+).*/\1/' .github/ratchet-baseline.json)
+          echo "strict-only errors: $only (baseline $baseline)"
+          if [ "$only" -gt "$baseline" ]; then echo "Ratchet check failed: strict-only errors rose." >&2; exit 1; fi
       - name: SonarQube scan
         uses: sonarsource/sonarqube-scan-action@v6
         env:
