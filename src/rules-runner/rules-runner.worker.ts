@@ -51,7 +51,7 @@ onmessage = (event: WorkerMessage) => {
   }
 };
 
-onerror = function (message: string, _1, _2, _3, error: Error) {
+onerror = function (message: string | Event, _1, _2, _3, error?: Error) {
   const identifier = workerId ?? getTextInLanguage('logs.worker-identifier').replace(' {NUM}', '');
   const err = ensureIsLinteError(error, identifier);
   postMessage({
