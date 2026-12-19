@@ -4,7 +4,7 @@ export class LinterError extends Error {
     super(msg);
 
     this.cause = cause ?? null;
-    this.stack = cause?.stack ?? stack ?? null;
+    this.stack = (cause?.stack ?? stack ?? null) as string | undefined;
 
     // Set the prototype explicitly.
     Object.setPrototypeOf(this, LinterError.prototype);
