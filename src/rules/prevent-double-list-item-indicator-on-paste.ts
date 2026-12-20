@@ -6,9 +6,9 @@ import {lineStartingWithWhitespaceOrBlockquoteTemplate} from '../utils/regex';
 
 class PreventDoubleListItemIndicatorOnPasteOptions implements Options {
   @RuleBuilder.noSettingControl()
-    lineContent: string;
+    lineContent!: string;
   @RuleBuilder.noSettingControl()
-    selectedText: string;
+    selectedText!: string;
 }
 
 @RuleBuilder.register
