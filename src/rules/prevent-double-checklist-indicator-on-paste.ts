@@ -6,9 +6,9 @@ import {indentedOrBlockquoteNestedChecklistIndicatorRegex, nonBlockquoteChecklis
 
 class PreventDoubleChecklistIndicatorOnPasteOptions implements Options {
   @RuleBuilder.noSettingControl()
-    lineContent: string;
+    lineContent!: string;
   @RuleBuilder.noSettingControl()
-    selectedText: string;
+    selectedText!: string;
 }
 
 @RuleBuilder.register
