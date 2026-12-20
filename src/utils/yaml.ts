@@ -63,6 +63,11 @@ type YamlPair = {
   value?: YamlSourceNode;
 };
 
+type YamlPairNodes = {
+  key?: unknown;
+  value?: unknown;
+};
+
 function parseYamlForSectionLookup(yaml: string): Document {
   /*
    * CST offsets are relative to the exact string passed to parseDocument().
@@ -232,7 +237,7 @@ function findKeyColon(line: string, keyStartInLine: number,): number {
   return -1;
 }
 
-function getYamlKeySourceRange(yaml: string, pair: YamlPair): { start: number; end: number; colon: number } | null {
+function getYamlKeySourceRange(yaml: string, pair: YamlPairNodes): { start: number; end: number; colon: number } | null {
   const keyStart = getYamlNodeStart(pair.key);
 
   if (keyStart == null) {
@@ -258,7 +263,7 @@ function getYamlKeySourceRange(yaml: string, pair: YamlPair): { start: number; e
   };
 }
 
-function getYamlValueRange(yaml: string, pair: YamlPair): { start: number; end: number } | null {
+function getYamlValueRange(yaml: string, pair: YamlPairNodes): { start: number; end: number } | null {
   const keyRange = getYamlKeySourceRange(yaml, pair);
 
   if (!keyRange) {
@@ -313,7 +318,7 @@ function getYamlValueRange(yaml: string, pair: YamlPair): { start: number; end: 
   return { start: valueStart, end: valueEnd };
 }
 
-function getYamlSectionRange(yaml: string, pair: YamlPair): { start: number; end: number } | null {
+function getYamlSectionRange(yaml: string, pair: YamlPairNodes): { start: number; end: number } | null {
   const keyStart = getYamlNodeStart(pair.key);
   const valueRange = getYamlValueRange(yaml, pair);
 
@@ -487,7 +492,7 @@ export function setLinterNamespaceValue(yaml: string, key: string, rawValue: str
     return replaceYamlPairSection(yaml, existingPair, indentedValue);
   }
 
-  const lastSectionRange = getYamlSectionRange(yaml, namespace.map.items[namespace.map.items.length - 1] as YamlPair);
+  const lastSectionRange = getYamlSectionRange(yaml, namespace.map.items[namespace.map.items.length - 1]);
   if (!lastSectionRange) {
     return yaml;
   }
