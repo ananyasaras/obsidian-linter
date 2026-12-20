@@ -6,7 +6,7 @@ import {ProtectedRanges} from '../utils/protected-ranges';
 import dedent from 'ts-dedent';
 
 class DefaultLanguageForCodeFencesOptions implements Options {
-  defaultLanguage?: string = '';
+  defaultLanguage: string = '';
 }
 
 @RuleBuilder.register
