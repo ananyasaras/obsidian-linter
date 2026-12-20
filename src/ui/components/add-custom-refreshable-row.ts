@@ -6,7 +6,7 @@ import {setElContent} from '../helpers';
  * a button that allows the user to add another entry, and an option to refresh the whole set of content.
  */
 export abstract class AddCustomRefreshableRow {
-  protected inputElDiv: HTMLDivElement;
+  protected inputElDiv!: HTMLDivElement;
 
   constructor(
     public containerEl: HTMLElement,
