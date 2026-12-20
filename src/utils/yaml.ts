@@ -487,7 +487,7 @@ export function setLinterNamespaceValue(yaml: string, key: string, rawValue: str
     return replaceYamlPairSection(yaml, existingPair, indentedValue);
   }
 
-  const lastSectionRange = getYamlSectionRange(yaml, namespace.map.items[namespace.map.items.length - 1]);
+  const lastSectionRange = getYamlSectionRange(yaml, namespace.map.items[namespace.map.items.length - 1] as YamlPair);
   if (!lastSectionRange) {
     return yaml;
   }
