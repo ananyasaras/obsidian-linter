@@ -6,7 +6,7 @@ import {moveFootnotesToEnd} from '../utils/mdast';
 import type {ProtectedRanges} from '../utils/protected-ranges';
 
 class MoveFootnotesToTheBottomOptions implements Options {
-  includeBlankLineBetweenFootnotes?: boolean = false;
+  includeBlankLineBetweenFootnotes: boolean = false;
 }
 
 @RuleBuilder.register
