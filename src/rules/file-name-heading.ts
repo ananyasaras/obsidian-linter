@@ -12,7 +12,7 @@ import LinterPlugin from '../main';
 
 class FileNameHeadingOptions implements Options {
   @RuleBuilder.noSettingControl()
-    fileName: string | undefined;
+    fileName?: string;
 }
 
 @RuleBuilder.register
@@ -43,7 +43,7 @@ export default class FileNameHeading extends RuleBuilder<FileNameHeadingOptions>
   get OptionsClass(): new () => FileNameHeadingOptions {
     return FileNameHeadingOptions;
   }
-  apply(text: string, options: FileNameHeadingOptions, protectedRanges: ProtectedRanges): string {
+  apply(text: string, options: FileNameHeadingOptions & {fileName: string}, protectedRanges: ProtectedRanges): string {
     const projection = protectedRanges.projection();
     const projectedText = projection.text;
     // check if there is a H1 heading
@@ -52,7 +52,7 @@ export default class FileNameHeading extends RuleBuilder<FileNameHeadingOptions>
       return text;
     }
 
-    const fileName = options.fileName as string;
+    const fileName = options.fileName;
     // insert H1 heading after front matter
     let yaml_end = projectedText.indexOf('\n---');
     yaml_end =
