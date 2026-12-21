@@ -6,7 +6,7 @@ import * as rulesRunnerWorker from './rules-runner.worker';
 import { moment, TFile, Vault } from 'obsidian';
 import { createRunLinterRulesOptions, runMainThreadRules } from './rules-runner';
 import { LinterSettings } from '../settings-data';
-import { LinterWorker, LinterWorkerInfo, RunLinterRulesOptions } from '../typings/worker';
+import { LinterWorker, LinterWorkerInfo, RunLinterRulesOptions, RunLinterRulesResult } from '../typings/worker';
 import { setLogs } from '../utils/logger';
 import { stripCr } from '../utils/strings';
 import { ensureIsLinteError, handleLintError } from '../utils/error';
@@ -36,7 +36,7 @@ export class FileLintManager {
    * Note: this does not mean that the logic for running custom commands has run.
   */
   callbacks: Map<string, FileCallback>;
-  defaultMisspellings: Map<string, string>;
+  defaultMisspellings?: Map<string, string>;
 
   public constructor(public numWorkers: number, public momentLocale: string, private settings: LinterSettings, private vault: Vault) {
     this.workers = [];
@@ -53,7 +53,7 @@ export class FileLintManager {
     this.defaultMisspellings = defaultMisspellings;
   }
 
-  public lintFile(entry: LintQueueEntry, callback: FileCallback, editorText: string = null): void {
+  public lintFile(entry: LintQueueEntry, callback: FileCallback, editorText: string | null = null): void {
     // if the file is already in the list of files to process, we should skip it
     if (this.callbacks.has(entry.file.path)) {
       return;
@@ -111,7 +111,7 @@ export class FileLintManager {
       // esbuild-plugin-inline-worker replaces the worker module with one whose default export creates the worker
       const worker = (rulesRunnerWorker as { default: () => LinterWorker }).default();
 
-      worker.onmessage = async (event: MessageEvent<RunLinterRulesOptions>) => {
+      worker.onmessage = async (event: MessageEvent<RunLinterRulesResult>) => {
         const data = event.data;
         if (data.error) {
           const d = data.error;
@@ -157,7 +157,7 @@ export class FileLintManager {
   }
 
   // Finish the parsing of a file, potentially queueing a new file.
-  private async finish(data: RunLinterRulesOptions, index: number) {
+  private async finish(data: RunLinterRulesResult, index: number) {
     try {
       // Notify the queue this file is available for new work.
       this.busy[index] = false;

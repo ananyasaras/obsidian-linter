@@ -75,6 +75,8 @@ export type RunLinterRulesOptions = {
   } | undefined;
 }
 
+export type RunLinterRulesResult = RunLinterRulesOptions;
+
 type FileInfo = {
   path: string,
   name: string,
