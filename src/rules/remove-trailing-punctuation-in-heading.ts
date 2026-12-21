@@ -8,7 +8,7 @@ import {textReplacement} from '../utils/strings';
 import {applyNonOverlappingReplacements} from '../utils/text-edits';
 
 class RemoveTrailingPunctuationInHeadingOptions implements Options {
-  punctuationToRemove?: string = '.,;:!。，；：！';
+  punctuationToRemove: string = '.,;:!。，；：！';
 }
 
 @RuleBuilder.register
