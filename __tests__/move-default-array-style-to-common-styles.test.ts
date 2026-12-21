@@ -9,7 +9,7 @@ function getSettings(formatYamlArrayConfig: Record<string, unknown> | undefined,
 
   if (commonStyles != undefined) {
     // settings saved before the default array style was a common style do not have it
-    delete settings.commonStyles.defaultArrayStyle;
+    delete (settings.commonStyles as Partial<LinterSettings['commonStyles']>).defaultArrayStyle;
     Object.assign(settings.commonStyles, commonStyles);
   }
 
