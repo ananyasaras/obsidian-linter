@@ -12,7 +12,12 @@ import {textReplacement} from '../utils/strings';
 import {applyNonOverlappingReplacements} from '../utils/text-edits';
 
 class HeaderIncrementOptions implements Options {
-  startAtH2?: boolean = false;
+  startAtH2: boolean = false;
+}
+
+// only popped after checking that it is not empty, so `pop` always returns a number
+interface NumberStack extends Array<number> {
+  pop(): number;
 }
 
 @RuleBuilder.register
@@ -33,7 +38,7 @@ export default class HeaderIncrement extends RuleBuilder<HeaderIncrementOptions>
     const replacements: textReplacement[] = [];
     let lastLevel = 0; // level of last header processed
     const minimumLevel = options.startAtH2 ? 2: 1;
-    const headingLevelStartNumbers: Array<number> = [];
+    const headingLevelStartNumbers = [] as number[] as NumberStack;
     // These are the heading level mappings for each heading level where the index + 1 is the heading level in the file
     // the value represents the new heading level to use with 0 meaning not mapped
     const headingLevels = [0, 0, 0, 0, 0, 0];
