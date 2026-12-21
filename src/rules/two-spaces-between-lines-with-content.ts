@@ -10,7 +10,7 @@ import LinterPlugin from '../main';
 import {ProtectedRanges} from '../utils/protected-ranges';
 
 class TwoSpacesBetweenLinesWithContentOptions implements Options {
-  lineBreakIndicator?: LineBreakIndicators = LineBreakIndicators.TwoSpaces;
+  lineBreakIndicator: LineBreakIndicators = LineBreakIndicators.TwoSpaces;
 }
 
 @RuleBuilder.register
