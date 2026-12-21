@@ -5,12 +5,12 @@ import {IgnoreTypes} from '../src/utils/ignore-types';
 
 jest.mock('lru-cache', () => {
   const actual = jest.requireActual<typeof import('lru-cache')>('lru-cache');
-  const caches: LRUCache<string, unknown>[] = [];
+  const caches: LRUCache<string, {}>[] = [];
   return {
     ...actual,
     caches,
-    LRUCache: class extends actual.LRUCache<string, unknown> {
-      constructor(options: LRUCache.Options<string, unknown, unknown>) {
+    LRUCache: class extends actual.LRUCache<string, {}> {
+      constructor(options: LRUCache.Options<string, {}, unknown>) {
         super(options);
         caches.push(this);
       }
@@ -18,11 +18,14 @@ jest.mock('lru-cache', () => {
   };
 });
 
-const {caches: mockCaches} = jest.requireMock<{caches: LRUCache<string, unknown>[]}>('lru-cache');
+type CacheList = Omit<LRUCache<string, {}>[], 'find'> & {
+  find(predicate: (cache: LRUCache<string, {}>) => boolean): LRUCache<string, {}>;
+};
+const {caches: mockCaches} = jest.requireMock<{caches: CacheList}>('lru-cache');
 
 describe('retained-byte cache budgets', () => {
-  let parseCache: LRUCache<string, unknown>;
-  let contextCache: LRUCache<string, unknown>;
+  let parseCache: LRUCache<string, {}>;
+  let contextCache: LRUCache<string, {}>;
 
   beforeEach(() => {
     parseCache = mockCaches.find((cache) => cache.maxSize === 64 * 1024 * 1024);
