@@ -35,6 +35,16 @@ jobs:
           if [ "$only" -lt 0 ]; then only=0; fi
           if [ "${RATCHET_COUNT_ONLY:-}" = 1 ]; then echo "$only"; exit 0; fi
           baseline=$(sed -E 's/.*"total": *([0-9]+).*/\1/' .github/ratchet-baseline.json)
+          if git rev-parse -q --verify HEAD^1 >/dev/null 2>&1; then
+          tmp=$(mktemp -d)
+          git worktree add -q --detach "$tmp/parent" HEAD^1
+          ln -s "$PWD/node_modules" "$tmp/parent/node_modules"
+          parent=$(cd "$tmp/parent" && echo $(( $(count --strict) - $(count) )))
+          git worktree remove --force "$tmp/parent"
+          rm -rf "$tmp"
+          if [ "$parent" -lt 0 ]; then parent=0; fi
+          if [ "$parent" -lt "$baseline" ]; then baseline=$parent; fi
+          fi
           echo "strict-only errors: $only (baseline $baseline)"
           if [ "$only" -gt "$baseline" ]; then echo "Ratchet check failed: strict-only errors rose." >&2; exit 1; fi
       - name: SonarQube scan
