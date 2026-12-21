@@ -22,7 +22,7 @@ export default class EscapeYamlSpecialCharacters extends RuleBuilder<EscapeYamlS
   get OptionsClass(): new () => EscapeYamlSpecialCharactersOptions {
     return EscapeYamlSpecialCharactersOptions;
   }
-  apply(text: string, options: EscapeYamlSpecialCharactersOptions): string {
+  apply(text: string, options: Required<EscapeYamlSpecialCharactersOptions>): string {
     return formatYAML(text, (text) => {
       const yamlLines = text.split('\n');
 
@@ -266,7 +266,7 @@ export default class EscapeYamlSpecialCharacters extends RuleBuilder<EscapeYamlS
   get optionBuilders(): OptionBuilderBase<EscapeYamlSpecialCharactersOptions>[] {
     return [
       new BooleanOptionBuilder({
-        OptionsClass: EscapeYamlSpecialCharactersOptions,
+        OptionsClass: EscapeYamlSpecialCharactersOptions as new () => Required<EscapeYamlSpecialCharactersOptions>,
         nameKey: 'rules.escape-yaml-special-characters.try-to-escape-single-line-arrays.name',
         descriptionKey: 'rules.escape-yaml-special-characters.try-to-escape-single-line-arrays.description',
         optionsKey: 'tryToEscapeSingleLineArrays',
