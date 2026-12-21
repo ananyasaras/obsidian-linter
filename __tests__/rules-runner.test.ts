@@ -158,7 +158,7 @@ const customCommandTestCases: CustomCommandTestCase[] = [
 
 type CustomReplaceTestCase = {
   testName: string,
-  listOfRegexReplacements: CustomReplace[],
+  listOfRegexReplacements: readonly (Omit<CustomReplace, 'label' | 'replace'> & { label: string | undefined; replace: string | null | undefined })[],
   before: string,
   after: string,
 }
@@ -414,7 +414,7 @@ describe('Rules Runner', () => {
   // custom regex replacement
   for (const testCase of customReplaceTestCases) {
     it(testCase.testName, () => {
-      const updateText = runCustomRegexReplacement(testCase.listOfRegexReplacements, testCase.before);
+      const updateText = runCustomRegexReplacement(testCase.listOfRegexReplacements as CustomReplace[], testCase.before);
 
       expect(updateText).toEqual(testCase.after);
     });
