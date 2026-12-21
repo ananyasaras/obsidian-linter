@@ -2,15 +2,17 @@ import TestLinterPlugin, {IntegrationTestCase} from './main.test';
 import {Editor, TFile} from 'obsidian';
 import moment from 'moment';
 
-function addBlankLineAfterSetup(plugin: TestLinterPlugin, _: Editor): Promise<void> {
+function addBlankLineAfterSetup(plugin: TestLinterPlugin, _: Editor): Promise<void>;
+function addBlankLineAfterSetup(plugin: TestLinterPlugin, _: Editor): void | Promise<void> {
   plugin.plugin.settings.ruleConfigs['add-blank-line-after-yaml'] = {
     'enabled': true,
   };
 
-  return undefined as never;
+  return;
 }
 
-function addBlankLineAfterYAMLConflictWithYAMLTimestampInsert(plugin: TestLinterPlugin): Promise<void> {
+function addBlankLineAfterYAMLConflictWithYAMLTimestampInsert(plugin: TestLinterPlugin): Promise<void>;
+function addBlankLineAfterYAMLConflictWithYAMLTimestampInsert(plugin: TestLinterPlugin): void | Promise<void> {
   plugin.plugin.settings.ruleConfigs['add-blank-line-after-yaml'] = {
     'enabled': true,
   };
@@ -24,7 +26,7 @@ function addBlankLineAfterYAMLConflictWithYAMLTimestampInsert(plugin: TestLinter
     'format': 'YYYY-MM-DD',
   };
 
-  return undefined as never;
+  return;
 }
 
 function addBlankLineAfterYAMLConflictWithYAMLTimestampInsertExpectedTextModifications(text: string, file: TFile):string {
@@ -34,7 +36,8 @@ function addBlankLineAfterYAMLConflictWithYAMLTimestampInsertExpectedTextModific
   return text;
 }
 
-function addBlankLineAfterYAMLConflictWithYAMLTimestampUpdate(plugin: TestLinterPlugin): Promise<void> {
+function addBlankLineAfterYAMLConflictWithYAMLTimestampUpdate(plugin: TestLinterPlugin): Promise<void>;
+function addBlankLineAfterYAMLConflictWithYAMLTimestampUpdate(plugin: TestLinterPlugin): void | Promise<void> {
   plugin.plugin.settings.ruleConfigs['add-blank-line-after-yaml'] = {
     'enabled': true,
   };
@@ -47,7 +50,7 @@ function addBlankLineAfterYAMLConflictWithYAMLTimestampUpdate(plugin: TestLinter
     'format': 'YYYY-MM-DD',
   };
 
-  return undefined as never;
+  return;
 }
 
 function addBlankLineAfterYAMLConflictWithYAMLTimestampUpdateExpectedTextModifications(text: string):string {
