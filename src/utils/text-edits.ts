@@ -34,7 +34,7 @@ export function getEditsBetween(before: string, after: string): textReplacement[
 
   const edits: textReplacement[] = [];
   let index = 0;
-  let pending: textReplacement = null;
+  let pending: textReplacement | null = null;
 
   for (const [operation, value] of differ.diff_main(before, after)) {
     if (operation === 0) {
