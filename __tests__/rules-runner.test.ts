@@ -158,7 +158,7 @@ const customCommandTestCases: CustomCommandTestCase[] = [
 
 type CustomReplaceTestCase = {
   testName: string,
-  listOfRegexReplacements: (Omit<CustomReplace, 'label' | 'replace'> & { label: string | undefined; replace: string | null | undefined })[],
+  listOfRegexReplacements: readonly (Omit<CustomReplace, 'label' | 'replace'> & { label: string | undefined; replace: string | null | undefined })[],
   before: string,
   after: string,
 }
