@@ -6,7 +6,7 @@ import {UnorderedListItemStyles, updateUnorderedListItemIndicators} from '../uti
 import type {ProtectedRanges} from '../utils/protected-ranges';
 
 class UnorderedListStyleOptions implements Options {
-  listStyle?: UnorderedListItemStyles = UnorderedListItemStyles.Consistent;
+  listStyle: UnorderedListItemStyles = UnorderedListItemStyles.Consistent;
 }
 
 @RuleBuilder.register
