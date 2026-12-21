@@ -7,7 +7,7 @@ function addBlankLineAfterSetup(plugin: TestLinterPlugin, _: Editor): Promise<vo
     'enabled': true,
   };
 
-  return;
+  return undefined as never;
 }
 
 function addBlankLineAfterYAMLConflictWithYAMLTimestampInsert(plugin: TestLinterPlugin): Promise<void> {
@@ -24,7 +24,7 @@ function addBlankLineAfterYAMLConflictWithYAMLTimestampInsert(plugin: TestLinter
     'format': 'YYYY-MM-DD',
   };
 
-  return;
+  return undefined as never;
 }
 
 function addBlankLineAfterYAMLConflictWithYAMLTimestampInsertExpectedTextModifications(text: string, file: TFile):string {
@@ -47,7 +47,7 @@ function addBlankLineAfterYAMLConflictWithYAMLTimestampUpdate(plugin: TestLinter
     'format': 'YYYY-MM-DD',
   };
 
-  return;
+  return undefined as never;
 }
 
 function addBlankLineAfterYAMLConflictWithYAMLTimestampUpdateExpectedTextModifications(text: string):string {
