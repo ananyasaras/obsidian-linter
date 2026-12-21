@@ -6,8 +6,8 @@ import { isValidYamlKeyOnly } from '../utils/validation';
 
 class ForceYamlEscapeOptions implements Options {
   @RuleBuilder.noSettingControl()
-    defaultEscapeCharacter?: QuoteCharacter = '"';
-  forceYamlEscape?: string[] = [];
+    defaultEscapeCharacter: QuoteCharacter = '"';
+  forceYamlEscape: string[] = [];
 }
 
 @RuleBuilder.register
