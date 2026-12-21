@@ -8,8 +8,8 @@ import {escapeRegExp} from '../utils/regex';
 import {replaceTextRanges, textReplacement} from '../utils/strings';
 
 class SpaceBetweenChineseJapaneseOrKoreanAndEnglishOrNumbersOptions implements Options {
-  englishNonLetterCharactersAfterCJKCharacters?: string = `-+'"([¥$`;
-  englishNonLetterCharactersBeforeCJKCharacters?: string = `-+;:'"°%$)]`;
+  englishNonLetterCharactersAfterCJKCharacters: string = `-+'"([¥$`;
+  englishNonLetterCharactersBeforeCJKCharacters: string = `-+;:'"°%$)]`;
 }
 
 @RuleBuilder.register
