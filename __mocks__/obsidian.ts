@@ -7,3 +7,5 @@ export {moment as moment};
 export class Modal {}
 
 export class AbstractInputSuggest<_T> {}
+
+export class TFile {}
