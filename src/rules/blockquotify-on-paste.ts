@@ -5,7 +5,7 @@ import dedent from 'ts-dedent';
 
 class BlockquotifyOnPasteOptions implements Options {
   @RuleBuilder.noSettingControl()
-    lineContent: string;
+    lineContent?: string;
 }
 
 @RuleBuilder.register
@@ -22,7 +22,7 @@ export default class BlockquotifyOnPaste extends RuleBuilder<BlockquotifyOnPaste
   }
   apply(text: string, options: BlockquotifyOnPasteOptions): string {
     const blockquoteRegex = /^(\s*)((> ?)+) .*/;
-    const blockquoteMatch = options.lineContent.match(blockquoteRegex);
+    const blockquoteMatch = (options as Required<BlockquotifyOnPasteOptions>).lineContent.match(blockquoteRegex);
     if (!blockquoteMatch) return text;
 
     const indentation = blockquoteMatch[1] ?? '';
