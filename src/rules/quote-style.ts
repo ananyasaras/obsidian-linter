@@ -165,13 +165,13 @@ export default class QuoteStyle extends RuleBuilder<QuoteStyleOptions> {
   get optionBuilders(): OptionBuilderBase<QuoteStyleOptions>[] {
     return [
       new BooleanOptionBuilder({
-        OptionsClass: QuoteStyleOptions,
+        OptionsClass: QuoteStyleOptions as new () => Required<QuoteStyleOptions>,
         nameKey: 'rules.quote-style.single-quote-enabled.name',
         descriptionKey: 'rules.quote-style.single-quote-enabled.description',
         optionsKey: 'singleQuoteStyleEnabled',
       }),
-      new DropdownOptionBuilder<QuoteStyleOptions, SingleQuoteStyles>({
-        OptionsClass: QuoteStyleOptions,
+      new DropdownOptionBuilder<Required<QuoteStyleOptions>, SingleQuoteStyles>({
+        OptionsClass: QuoteStyleOptions as new () => Required<QuoteStyleOptions>,
         nameKey: 'rules.quote-style.single-quote-style.name',
         descriptionKey: 'rules.quote-style.single-quote-style.description',
         optionsKey: 'singleQuoteStyle',
@@ -187,13 +187,13 @@ export default class QuoteStyle extends RuleBuilder<QuoteStyleOptions> {
         ],
       }),
       new BooleanOptionBuilder({
-        OptionsClass: QuoteStyleOptions,
+        OptionsClass: QuoteStyleOptions as new () => Required<QuoteStyleOptions>,
         nameKey: 'rules.quote-style.double-quote-enabled.name',
         descriptionKey: 'rules.quote-style.double-quote-enabled.description',
         optionsKey: 'doubleQuoteStyleEnabled',
       }),
-      new DropdownOptionBuilder<QuoteStyleOptions, DoubleQuoteStyles>({
-        OptionsClass: QuoteStyleOptions,
+      new DropdownOptionBuilder<Required<QuoteStyleOptions>, DoubleQuoteStyles>({
+        OptionsClass: QuoteStyleOptions as new () => Required<QuoteStyleOptions>,
         nameKey: 'rules.quote-style.double-quote-style.name',
         descriptionKey: 'rules.quote-style.double-quote-style.description',
         optionsKey: 'doubleQuoteStyle',
