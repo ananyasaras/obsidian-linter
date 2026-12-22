@@ -25,7 +25,7 @@ export class AutoCorrectFilesPickerOption extends AddCustomRefreshableRow {
             this.selectedFiles.push(filePicked.filePath);
           }
 
-          const newPickedFile: CustomAutoCorrectContent = {filePath: '', customReplacements: null};
+          const newPickedFile = {filePath: '', customReplacements: null} as Pick<CustomAutoCorrectContent, 'filePath'> as CustomAutoCorrectContent;
           this.filesPicked.push(newPickedFile);
           this.selectedFiles.push('');
           this.saveSettings();
@@ -70,7 +70,7 @@ export class AutoCorrectFilesPickerOption extends AddCustomRefreshableRow {
                     showCustomParseContentButton.extraSettingsEl.addClass('clickable-icon');
                   } else {
                     showCustomParseContentButton.disabled = true;
-                    pickedFile.customReplacements = null;
+                    (pickedFile as Omit<CustomAutoCorrectContent, 'customReplacements'> & { customReplacements: Map<string, string> | null }).customReplacements = null;
                     showCustomParseContentButton.extraSettingsEl.removeClass('clickable-icon');
                   }
 
@@ -112,7 +112,7 @@ export class AutoCorrectFilesPickerOption extends AddCustomRefreshableRow {
     setting.settingEl.addClass('linter-no-border');
   }
 
-  private getFileFromPath(filePath: string): TFile {
+  private getFileFromPath(filePath: string): TFile | null {
     const file = this.app.vault.getAbstractFileByPath(normalizePath(filePath));
     if (file instanceof TFile) {
       return file;
