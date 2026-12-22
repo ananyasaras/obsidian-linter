@@ -34,7 +34,7 @@ export default class RemoveMultipleSpaces extends RuleBuilder<RemoveMultipleSpac
     );
 
     for (const {position} of getListItemTextPositions(text)) {
-      let startIndex = position.start.offset;
+      let startIndex = (position.start as Required<typeof position.start>).offset;
       // Preserve marker spacing and fallback checklist handling.
       while (startIndex > 0 && text.charAt(startIndex - 1).trim() === '') {
         startIndex--;
