@@ -28,7 +28,7 @@ export default class InsertYamlAttributes extends RuleBuilder<InsertYamlAttribut
     text = initYAML(text);
     return formatYAML(text, (text) => {
       const insert_lines = options.textToInsert.reverse();
-      const parsed_yaml = loadYAML(text.match(yamlRegex)[1]);
+      const parsed_yaml = loadYAML((text.match(yamlRegex) as string[])[1]);
 
       for (let line of insert_lines) {
         const parts =  line.split(':');
