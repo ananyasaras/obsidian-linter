@@ -9,7 +9,7 @@ function disableSetup(plugin: TestLinterPlugin): Promise<void> {
     'enabled': true,
   };
 
-  return;
+  return undefined as never;
 }
 
 export const disabledRulesTestCases: IntegrationTestCase[] = [
