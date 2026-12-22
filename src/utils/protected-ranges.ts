@@ -242,7 +242,7 @@ export function replaceUnprotectedRegexMatches(text: string, regex: RegExp, repl
       if (match[0].length === 0) {
         // Rejected empty matches must advance just as native replace does, including Unicode pairs.
         const unicode = searchRegex.unicode || searchRegex.flags.includes('v');
-        searchRegex.lastIndex += unicode && source.codePointAt(searchRegex.lastIndex) > 0xFFFF ? 2 : 1;
+        searchRegex.lastIndex += unicode && (source as { codePointAt(index: number): number }).codePointAt(searchRegex.lastIndex) > 0xFFFF ? 2 : 1;
       }
       match = searchRegex.exec(source);
     }
@@ -291,6 +291,8 @@ function mergeRanges(ranges: TextRange[]): TextRange[] {
   return merged;
 }
 
+type OffsetPosition = { start: { offset: number }, end: { offset: number } };
+
 function isMdastIgnoreType(ignoreType: IgnoreType): boolean {
   return typeof ignoreType.replaceAction === 'string';
 }
@@ -302,7 +304,7 @@ function findRangesForIgnoreType(text: string, ignoreType: IgnoreType): TextRang
 
   if (isMdastIgnoreType(ignoreType)) {
     const ranges: TextRange[] = [];
-    for (const position of getPositions(ignoreType.replaceAction as MDAstTypes, text)) {
+    for (const position of getPositions(ignoreType.replaceAction as MDAstTypes, text) as OffsetPosition[]) {
       if (ignoreType.onlyIfMatches && !text.substring(position.start.offset, position.end.offset).match(ignoreType.onlyIfMatches)) {
         continue;
       }
@@ -437,7 +439,7 @@ export class LintContext {
     const candidates: ProjectionReplacement[] = [];
     for (const ignoreType of types) {
       const token = projectionTokenFor(ignoreType);
-      for (const range of this.rangesByIgnoreType.get(ignoreType)) {
+      for (const range of (this.rangesByIgnoreType as { get(key: IgnoreType): TextRange[] }).get(ignoreType)) {
         candidates.push({ ...range, token });
       }
     }
