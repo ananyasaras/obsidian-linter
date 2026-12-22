@@ -74,7 +74,7 @@ export default class RemoveSpaceBeforeOrAfterCharacters extends RuleBuilder<Remo
     }
 
     for (const { position } of getListItemTextPositions(text)) {
-      let startIndex = position.start.offset;
+      let startIndex = (position.start as Required<typeof position.start>).offset;
       // Preserve one whitespace character after the marker, including
       // the task marker when mdast recognises it, but leave any additional whitespace editable.
       while (startIndex > 0 && text.charAt(startIndex - 1).trim() === '') {
@@ -84,10 +84,10 @@ export default class RemoveSpaceBeforeOrAfterCharacters extends RuleBuilder<Remo
         startIndex++;
       }
 
-      if (checklistBoxStartsTextRegex.test(text.substring(startIndex, position.end.offset))) {
+      if (checklistBoxStartsTextRegex.test(text.substring(startIndex, (position.end as Required<typeof position.end>).offset))) {
         startIndex += 4;
       }
-      collectReplacements(text.substring(startIndex, position.end.offset), startIndex, protectedRanges);
+      collectReplacements(text.substring(startIndex, (position.end as Required<typeof position.end>).offset), startIndex, protectedRanges);
     }
 
     // Both expressions can remove the same whitespace (for example "( )"). Union the deletions
