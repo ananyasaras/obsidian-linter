@@ -1,6 +1,6 @@
 import TestLinterPlugin, { IntegrationTestCase } from './main.test';
 
-function disableSetup(plugin: TestLinterPlugin): Promise<void> {
+function disableSetup(plugin: TestLinterPlugin): void {
   plugin.plugin.settings.ruleConfigs['consecutive-blank-lines'] = {
     'enabled': true,
   };
@@ -9,18 +9,18 @@ function disableSetup(plugin: TestLinterPlugin): Promise<void> {
     'enabled': true,
   };
 
-  return undefined as never;
+  return;
 }
 
 export const disabledRulesTestCases: IntegrationTestCase[] = [
   {
     name: 'Ignoring all tests should make it so that no lint rules run',
     filePath: 'disabled-rules/disable-all.md',
-    setup: disableSetup,
+    setup: disableSetup as (plugin: TestLinterPlugin) => Promise<void>,
   },
   {
     name: 'If a rule is disabled, it should not run and affect the content of the file where it is disabled',
     filePath: 'disabled-rules/disable-single-rule.md',
-    setup: disableSetup,
+    setup: disableSetup as (plugin: TestLinterPlugin) => Promise<void>,
   },
 ];
